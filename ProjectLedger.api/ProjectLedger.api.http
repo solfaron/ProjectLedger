@@ -1,0 +1,11 @@
+@ProjectLedger.api_HostAddress = http://localhost:5286
+
+GET {{ProjectLedger.api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{ProjectLedger.api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
