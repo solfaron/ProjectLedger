@@ -1,11 +1,42 @@
-@ProjectLedger.api_HostAddress = http://localhost:5286
+@host = http://localhost:5286
 
-GET {{ProjectLedger.api_HostAddress}}/openapi/v1.json
+GET {{host}}/api/ping
+Accept: application/json
+
+### 
+GET {{host}}/api/ping/IHOR
+Accept: application/json
+
+### 
+///query test
+GET {{host}}/api/ping/echo?text=test&count=10
 Accept: application/json
 
 ###
+/// post with body test
+POST {{host}}/api/ping/echo
+Content-Type: application/json
 
-GET {{ProjectLedger.api_HostAddress}}/weatherforecast/
-Accept: application/json
+{
+  "text" : "abc",
+  "count" : 42
+}
 
 ###
+/// post with body but breaking limit test
+POST {{host}}/api/ping/echo
+Content-Type: application/json
+
+{
+  "text" : "wrong",
+  "count" : -1
+}
+
+###
+///post with body without requiered property test
+POST {{host}}/api/ping/echo
+Content-Type: application/json
+
+{
+  "count" : 67
+}
