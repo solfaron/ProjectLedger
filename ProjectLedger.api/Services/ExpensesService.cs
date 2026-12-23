@@ -1,22 +1,27 @@
-using ProjectLedger.api.Domain;
 using ProjectLedger.api.Dtos;
+using ProjectLedger.api.Interfaces;
 using ProjectLedger.api.Models;
 
 namespace ProjectLedger.api.Services;
 
-public class ExpensesService
+public class ExpensesService : IExpensesService
 {
-    private static readonly ExpensesRepo _expenses = new();
+    private readonly IExpensesRepo _expenseses;
+
+    public ExpensesService(IExpensesRepo expensesesRepo)
+    {
+        _expenseses =  expensesesRepo;
+    }
 
     public List<ExpenseResponse> GetAll()
     {
-        var result = _expenses.GetAll();
+        var result = _expenseses.GetAll();
         return result.Select(e => ToResponse(e)).ToList();
     }
 
     public ExpenseResponse? GetById(int id)
     {
-        var result = _expenses.GetById(id);
+        var result = _expenseses.GetById(id);
         return result != null ? ToResponse(result) : null;
     }
 
@@ -39,13 +44,13 @@ public class ExpensesService
             InternalNote = "Created via API"
         };
         
-        ExpenseResponse respone = ToResponse(_expenses.Add(expense));
+        ExpenseResponse respone = ToResponse(_expenseses.Add(expense));
         return (respone, null);
     }
 
     public bool Delete(int id)
     {
-        return _expenses.Delete(id);
+        return _expenseses.Delete(id);
     }
     
     private static ExpenseResponse ToResponse(Expense expense)

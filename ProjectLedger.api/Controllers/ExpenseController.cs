@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using ProjectLedger.api.Dtos;
-using ProjectLedger.api.Services;
+using ProjectLedger.api.Interfaces;
 
 namespace ProjectLedger.api.Controllers;
 
@@ -8,7 +8,12 @@ namespace ProjectLedger.api.Controllers;
 [Route("api/[controller]")]
 public class ExpenseController : ControllerBase
 {
-    readonly ExpensesService _service = new ExpensesService();
+    private readonly IExpensesService _service;
+
+    public ExpenseController(IExpensesService service)
+    {
+        _service = service;
+    }
     
     [HttpGet]
     public ActionResult<List<ExpenseResponse>> GetAll()

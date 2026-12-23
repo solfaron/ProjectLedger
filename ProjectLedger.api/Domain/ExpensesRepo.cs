@@ -1,11 +1,12 @@
+using ProjectLedger.api.Interfaces;
 using ProjectLedger.api.Models;
 
 namespace ProjectLedger.api.Domain;
 
-public class ExpensesRepo
+public class ExpensesRepo : IExpensesRepo
 {
-    private static readonly List<Expense> _repo = new();
-    private static int _idCounter = 1;
+    private readonly List<Expense> _repo = new();
+    private int _idCounter = 1; //not static because in Program.cs we declare ExpenseRepo as singleton
 
     public List<Expense> GetAll()
     {
@@ -14,7 +15,7 @@ public class ExpensesRepo
 
     public Expense? GetById(int id)
     {
-        Expense expense = _repo.Where(e => e.Id == id).FirstOrDefault();
+        Expense? expense = _repo.FirstOrDefault(e => e.Id == id);
         return expense;
     }
 
@@ -27,8 +28,8 @@ public class ExpensesRepo
 
     public bool Delete(int id)
     {
-        Expense expense = _repo.FirstOrDefault(e => e.Id == id);
-        return _repo.Remove(expense);
+        Expense? expense = _repo.FirstOrDefault(e => e.Id == id);
+        return expense != null && _repo.Remove(expense);
     }
 
 }

@@ -1,17 +1,17 @@
 @host = http://localhost:5286
 
 ### 
-///query test
-GET {{host}}/api/ping/echo?text=test&count=10
-Accept: application/json
+//query test
+//GET {{host}}/api/ping/echo?text=test&count=10
+//Accept: application/json
 
 ###
 GET {{host}}/api/Expense
-Accept:application/json
+Accept: application/json
 
 ###
 GET {{host}}/api/Expense/1
-Accept:application/json
+Accept: application/json
 
 ###
 POST {{host}}/api/Expense
