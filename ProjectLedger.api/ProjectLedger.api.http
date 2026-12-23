@@ -1,42 +1,47 @@
 @host = http://localhost:5286
 
-GET {{host}}/api/ping
-Accept: application/json
-
-### 
-GET {{host}}/api/ping/IHOR
-Accept: application/json
-
 ### 
 ///query test
 GET {{host}}/api/ping/echo?text=test&count=10
 Accept: application/json
 
 ###
-/// post with body test
-POST {{host}}/api/ping/echo
+GET {{host}}/api/Expense
+Accept:application/json
+
+###
+GET {{host}}/api/Expense/1
+Accept:application/json
+
+###
+POST {{host}}/api/Expense
 Content-Type: application/json
 
 {
-  "text" : "abc",
-  "count" : 42
+  "Title" : "Test",
+  "Amount" : 228
 }
 
 ###
-/// post with body but breaking limit test
-POST {{host}}/api/ping/echo
+// Wrong title
+POST {{host}}/api/Expense
 Content-Type: application/json
 
 {
-  "text" : "wrong",
-  "count" : -1
+  "Title" : " ",
+  "Amount" : 228
 }
 
 ###
-///post with body without requiered property test
-POST {{host}}/api/ping/echo
+// Wrong amount
+POST {{host}}/api/Expense
 Content-Type: application/json
 
 {
-  "count" : 67
+  "Title" : "Test3",
+  "Amount" : -228
 }
+
+###
+DELETE {{host}}/api/Expense/1
+Content-Type: application/json
