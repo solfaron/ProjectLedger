@@ -6,22 +6,22 @@ namespace ProjectLedger.api.Services;
 
 public class ExpensesService : IExpensesService
 {
-    private readonly IExpensesRepo _expenseses;
+    private readonly IExpensesRepo _expenses;
 
-    public ExpensesService(IExpensesRepo expensesesRepo)
+    public ExpensesService(IExpensesRepo expensesRepo)
     {
-        _expenseses =  expensesesRepo;
+        _expenses =  expensesRepo;
     }
 
     public List<ExpenseResponse> GetAll()
     {
-        var result = _expenseses.GetAll();
-        return result.Select(e => ToResponse(e)).ToList();
+        var result = _expenses.GetAll();
+        return result.Select(ToResponse).ToList();
     }
 
     public ExpenseResponse? GetById(int id)
     {
-        var result = _expenseses.GetById(id);
+        var result = _expenses.GetById(id);
         return result != null ? ToResponse(result) : null;
     }
 
@@ -44,13 +44,13 @@ public class ExpensesService : IExpensesService
             InternalNote = "Created via API"
         };
         
-        ExpenseResponse respone = ToResponse(_expenseses.Add(expense));
-        return (respone, null);
+        ExpenseResponse response = ToResponse(_expenses.Add(expense));
+        return (response, null);
     }
 
     public bool Delete(int id)
     {
-        return _expenseses.Delete(id);
+        return _expenses .Delete(id);
     }
     
     private static ExpenseResponse ToResponse(Expense expense)
